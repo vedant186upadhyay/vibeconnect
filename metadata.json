@@ -1,0 +1,8 @@
+{
+  "name": "VibeConnect",
+  "description": "A modern random video chat application to connect with strangers worldwide with a Red, Blue, and White theme.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

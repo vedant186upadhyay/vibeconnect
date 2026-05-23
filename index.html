@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Fix potential "Cannot set property fetch of #<Window> which has only a getter" when polyfills attempt to assign window.fetch
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var fetchValue = originalFetch;
+
+          var descriptor = {
+            get: function() {
+              return fetchValue;
+            },
+            set: function(val) {
+              fetchValue = val;
+            },
+            configurable: true,
+            enumerable: true
+          };
+
+          // Redefine fetch property on window, self and globalThis to have getter & hand-written setter
+          Object.defineProperty(window, 'fetch', descriptor);
+          Object.defineProperty(self, 'fetch', descriptor);
+          if (typeof globalThis !== 'undefined') {
+            Object.defineProperty(globalThis, 'fetch', descriptor);
+          }
+        } catch (e) {
+          console.error("Failed to patch fetch property:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

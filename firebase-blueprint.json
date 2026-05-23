@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile template for authentication, profile, tokens, and social metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "tokens": { "type": "integer" },
+        "friends": { "type": "array" },
+        "history": { "type": "array" },
+        "loginStreak": { "type": "integer" },
+        "lastLogin": { "type": "integer" },
+        "interests": { "type": "array" },
+        "reports": { "type": "integer" }
+      },
+      "required": ["id", "username", "email", "photoURL", "tokens"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Collection of registered users"
+    }
+  }
+}
